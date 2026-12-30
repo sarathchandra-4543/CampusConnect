@@ -28,7 +28,7 @@ The root `render.yaml` defines a Python web service with `Backend` as its root d
 
 1. Push this repository to GitHub.
 2. In Render, create a new Blueprint and connect the GitHub repository.
-3. Provide `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` when Render prompts for the service environment variables.
+3. Provide `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` when Render prompts for the service environment variables. If Supabase Row Level Security blocks organizer writes, also provide a server-only `SUPABASE_SECRET_KEY`; never expose it in the frontend.
 4. Apply the Blueprint and wait for the first deploy to finish.
 
 The service installs `Backend/requirements.txt` and runs `gunicorn app:app` on Render's assigned port. The root endpoint (`/`) is used as the health check.
